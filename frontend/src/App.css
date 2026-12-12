@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #080d18;
+  color: #e2e8f0;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 28px 20px;
+  background: #101827;
+  border-right: 1px solid #253247;
+}
+
+.sidebar h1 {
+  color: #60a5fa;
+  font-size: 28px;
+  margin: 0;
+}
+
+.sidebar p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+nav {
+  margin-top: 45px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  color: #94a3b8;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.nav-item.active {
+  color: #60a5fa;
+  background: #172d49;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header p {
+  color: #94a3b8;
+}
+
+.status {
+  color: #60a5fa;
+  font-size: 13px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.metric {
+  background: #111b2b;
+  border: 1px solid #263349;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.metric p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 0;
+}
+
+.metric h2 {
+  margin-bottom: 0;
+  font-size: 23px;
+}
+
+.viewer {
+  border: 1px solid #263349;
+  background: #101827;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #172d49;
+  color: #93c5fd;
+  border: 1px solid #28496e;
+  border-radius: 7px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.canvas {
+  height: 550px;
+  width: 100%;
+}
+
+footer {
+  padding: 15px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workspace {
+    padding: 15px;
+  }
+
+  .canvas {
+    height: 420px;
+  }
+}
