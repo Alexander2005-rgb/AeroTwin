@@ -1,3 +1,7 @@
 torch
 numpy
 matplotlib
+deepxde
+scipy
+scikit-learn
+pytest
