@@ -38,6 +38,10 @@ parser.add_argument(
 parser.add_argument(
     "--smoke", action="store_true"
 )
+parser.add_argument(
+    "--holdout",
+    action="store_true"
+)
 
 args = parser.parse_args()
 
@@ -86,6 +90,31 @@ if args.smoke:
         for name, values in points.items()
     }
 
+
+# NEW: Exclude the central space-time region
+if args.holdout:
+
+    X = points["interior"]
+
+    excluded = np.all(
+        (X >= 0.25) & (X <= 0.75),
+        axis=1
+    )
+
+    points["interior"] = X[~excluded]
+
+    print(
+        "Excluded PDE points:",
+        int(excluded.sum())
+    )
+
+    print(
+        "Remaining PDE points:",
+        len(points["interior"])
+    )
+
+
+# Build PINN after excluding points
 model, pde = build_pinn(
     points=points,
     dim=DIM,
@@ -186,7 +215,11 @@ for name, value in metrics.items():
 
 
 # Output directories
+# Output directories
 run_name = f"week2_{DIM}d_{args.method}"
+
+if args.holdout:
+    run_name += "_holdout"
 
 if args.smoke:
     run_name += "_smoke"

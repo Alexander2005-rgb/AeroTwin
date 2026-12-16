@@ -1,8 +1,19 @@
-import { useMemo, useEffect } from "react";
+import {
+    useMemo,
+    useEffect,
+    useLayoutEffect
+} from "react";
+
 import * as THREE from "three";
 
+import {
+    applyThermalColors
+} from "../utils/thermal";
+
+
 export default function TurbineBlade({
-    wireframe = false
+    wireframe = false,
+    field = null
 }) {
     const geometry = useMemo(() => {
         const shape = new THREE.Shape();
