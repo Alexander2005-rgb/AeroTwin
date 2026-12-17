@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ThermalReview from "./components/ThermalReview";
 
 import {
   Activity,
@@ -90,40 +91,7 @@ export default function App() {
 
         </section>
 
-        <section className="viewer">
-
-          <div className="viewer-header">
-
-            <h3>Turbine Blade Geometry</h3>
-
-            <button
-              onClick={() =>
-                setWireframe(!wireframe)
-              }
-            >
-              <Layers3 size={16} />
-
-              {wireframe
-                ? "Solid View"
-                : "Wireframe"}
-            </button>
-
-          </div>
-
-          <div className="canvas">
-
-            <SimulationScene
-              wireframe={wireframe}
-            />
-
-          </div>
-
-          <footer>
-            Drag to rotate • Scroll to zoom •
-            Right drag to pan
-          </footer>
-
-        </section>
+        <ThermalReview />
 
       </main>
 
