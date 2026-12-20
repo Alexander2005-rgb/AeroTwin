@@ -1,5 +1,8 @@
 import { useState } from "react";
 import ThermalReview from "./components/ThermalReview";
+import TimeSeriesPlayer from "./components/TimeSeriesPlayer";
+
+import MaterialDiscovery from "./components/MaterialDiscovery";
 
 import {
   Activity,
@@ -91,7 +94,9 @@ export default function App() {
 
         </section>
 
-        <ThermalReview />
+        <MaterialDiscovery />
+
+        <TimeSeriesPlayer />
 
       </main>
 

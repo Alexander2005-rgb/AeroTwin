@@ -1,0 +1,13 @@
+{
+    "true_conductivity": 11.4,
+    "discovered_conductivity": 11.371779515013099,
+    "conductivity_error_percent": 0.24754811392018808,
+    "true_alpha": 0.07999663172076965,
+    "discovered_alpha": 0.07979860156774521,
+    "physical_diffusivity": 3.1919440627098084e-06,
+    "sensor_mae_kelvin": 0.5941702127456665,
+    "sensor_rmse_kelvin": 0.7182756662368774,
+    "pde_residual_rmse": 0.02856573648750782,
+    "noise": 0.01,
+    "seed": 42
+}
