@@ -3,6 +3,9 @@ import ThermalReview from "./components/ThermalReview";
 import TimeSeriesPlayer from "./components/TimeSeriesPlayer";
 
 import MaterialDiscovery from "./components/MaterialDiscovery";
+import HardwareMonitor from "./components/HardwareMonitor";
+
+import PerformanceAnalytics from "./components/PerformanceAnalytics";
 
 import {
   Activity,
@@ -69,6 +72,13 @@ export default function App() {
           </span>
 
         </header>
+        <HardwareMonitor />
+
+        <MaterialDiscovery />
+
+        <TimeSeriesPlayer />
+
+        <PerformanceAnalytics />
 
         <section className="metrics">
 
@@ -94,9 +104,9 @@ export default function App() {
 
         </section>
 
-        <MaterialDiscovery />
+        {/* <MaterialDiscovery />
 
-        <TimeSeriesPlayer />
+        <TimeSeriesPlayer /> */}
 
       </main>
 

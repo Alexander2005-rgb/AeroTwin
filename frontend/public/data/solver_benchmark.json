@@ -1,0 +1,40 @@
+{
+    "solver": "3D explicit finite difference",
+    "pinn_device": "cuda",
+    "solver_device": "cpu",
+    "alpha": 0.07979860156774521,
+    "final_time": 1.0,
+    "repetitions": 3,
+    "results": [
+        {
+            "resolution": 17,
+            "points": 4913,
+            "solver_steps": 137,
+            "solver_ms": 5.731700000069395,
+            "pinn_ms": 1.200300000164134,
+            "speedup": 4.77522286035626,
+            "pinn_rmse": 0.0025010956023366515,
+            "solver_rmse": 0.000389535233048303
+        },
+        {
+            "resolution": 33,
+            "points": 35937,
+            "solver_steps": 545,
+            "solver_ms": 123.5740000001897,
+            "pinn_ms": 3.2787999998618034,
+            "speedup": 37.688788582834626,
+            "pinn_rmse": 0.0022434181605376054,
+            "solver_rmse": 0.00010254844704284048
+        },
+        {
+            "resolution": 65,
+            "points": 274625,
+            "solver_steps": 2180,
+            "solver_ms": 17096.117399999912,
+            "pinn_ms": 230.24609999993118,
+            "speedup": 74.25149611656842,
+            "pinn_rmse": 0.0021233233243728544,
+            "solver_rmse": 2.6218876018508844e-05
+        }
+    ]
+}

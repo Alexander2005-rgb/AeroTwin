@@ -1,0 +1,56 @@
+{
+    "hardware": {
+        "device": "cuda",
+        "pytorch_version": "2.11.0+cu128",
+        "cuda_available": true,
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 2050",
+        "total_vram_gb": 3.99957275390625,
+        "allocated_vram_mb": 9.17578125,
+        "reserved_vram_mb": 58.0
+    },
+    "cpu_threads": 8,
+    "repetitions": 5,
+    "results": [
+        {
+            "points": 1000,
+            "cpu_ms": 0.37500000007639755,
+            "cpu_throughput": 2666666.6661233953,
+            "cuda_ms": 0.5594999997811101,
+            "cuda_throughput": 1787310.0990012942,
+            "speedup": 0.6702412872620315
+        },
+        {
+            "points": 10000,
+            "cpu_ms": 1.1595999999371998,
+            "cpu_throughput": 8623663.332650542,
+            "cuda_ms": 1.026700000238634,
+            "cuda_throughput": 9739943.506063815,
+            "speedup": 1.129443848901993
+        },
+        {
+            "points": 100000,
+            "cpu_ms": 25.12350000006336,
+            "cpu_throughput": 3980337.1345452587,
+            "cuda_ms": 7.427300000017567,
+            "cuda_throughput": 13463842.84999441,
+            "speedup": 3.382588558426876
+        },
+        {
+            "points": 500000,
+            "cpu_ms": 130.56879999976445,
+            "cpu_throughput": 3829398.7537673777,
+            "cuda_ms": 37.979100000029575,
+            "cuda_throughput": 13165135.561390623,
+            "speedup": 3.437911904169998
+        },
+        {
+            "points": 1000000,
+            "cpu_ms": 284.61390000029496,
+            "cpu_throughput": 3513531.8408516366,
+            "cuda_ms": 66.97439999970811,
+            "cuda_throughput": 14931078.143355643,
+            "speedup": 4.249592381589613
+        }
+    ]
+}
