@@ -5,3 +5,10 @@ deepxde
 scipy
 scikit-learn
 pytest
+trimesh
+meshio
+rtree
+fastapi
+uvicorn[standard]
+python-multipart
+httpx

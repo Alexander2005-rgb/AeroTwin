@@ -8,7 +8,8 @@ import {
 import * as THREE from "three";
 
 import {
-    applyThermalColors
+    applyThermalColors,
+    temperatureColor
 } from "../utils/thermal";
 
 
@@ -17,8 +18,17 @@ export default function TurbineBlade({
     field = null
 }) {
 
-    // Generate turbine blade geometry
-    const geometry = useMemo(() => {
+    const hasBackendMesh = Boolean(
+        field &&
+        Array.isArray(field.vertices_m) &&
+        Array.isArray(field.faces) &&
+        Array.isArray(field.temperatures_k) &&
+        field.vertices_m.length > 0 &&
+        field.faces.length > 0
+    );
+
+    // Generate procedural fallback blade geometry
+    const proceduralGeometry = useMemo(() => {
 
         const shape = new THREE.Shape();
 
@@ -91,33 +101,100 @@ export default function TurbineBlade({
 
     }, []);
 
+    // Build actual backend mesh geometry when simulation field is loaded
+    const backendGeometry = useMemo(() => {
+        if (!hasBackendMesh) return null;
 
-    // NEW: Apply thermal colours
-    useLayoutEffect(() => {
+        const verts = field.vertices_m;
+        const faces = field.faces;
+        const temps = field.temperatures_k;
 
-        if (field) {
+        let minZ = Infinity, maxZ = -Infinity;
+        let minX = Infinity, maxX = -Infinity;
+        let minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < verts.length; i++) {
+            const [x, y, z] = verts[i];
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            if (z < minZ) minZ = z;
+            if (z > maxZ) maxZ = z;
+        }
+        const span = Math.max(maxZ - minZ, 1e-6);
+        const scale = 2.8 / span;
+        const cx = 0.5 * (minX + maxX);
+        const cy = 0.5 * (minY + maxY);
 
-            applyThermalColors(
-                geometry,
-                field
-            );
-
-        } else {
-
-            geometry.deleteAttribute("color");
-            geometry.deleteAttribute("temperature");
-
+        const posArr = new Float32Array(verts.length * 3);
+        for (let i = 0; i < verts.length; i++) {
+            // Map physical (X, Y, Z_span) -> Three.js (X, Z_span_up, -Y)
+            posArr[i * 3 + 0] = (verts[i][0] - cx) * scale;
+            posArr[i * 3 + 1] = (verts[i][2] - minZ) * scale;
+            posArr[i * 3 + 2] = -(verts[i][1] - cy) * scale;
         }
 
-    }, [geometry, field]);
+        const idxArr = new Uint32Array(faces.length * 3);
+        for (let i = 0; i < faces.length; i++) {
+            idxArr[i * 3 + 0] = faces[i][0];
+            idxArr[i * 3 + 1] = faces[i][1];
+            idxArr[i * 3 + 2] = faces[i][2];
+        }
 
+        let tMin = Infinity, tMax = -Infinity;
+        for (let i = 0; i < temps.length; i++) {
+            if (temps[i] < tMin) tMin = temps[i];
+            if (temps[i] > tMax) tMax = temps[i];
+        }
+        if (tMax <= tMin) tMax = tMin + 1.0;
 
-    // Clean up geometry
+        const colorArr = new Float32Array(verts.length * 3);
+        for (let i = 0; i < verts.length; i++) {
+            const c = temperatureColor(temps[i], tMin, tMax);
+            colorArr[i * 3 + 0] = c.r;
+            colorArr[i * 3 + 1] = c.g;
+            colorArr[i * 3 + 2] = c.b;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(colorArr, 3));
+        geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
+        geo.computeVertexNormals();
+        geo.computeBoundingBox();
+        geo.computeBoundingSphere();
+        return geo;
+    }, [hasBackendMesh, field]);
+
+    const geometry = backendGeometry || proceduralGeometry;
+
+    // Apply legacy grid thermal colours only for Week 1-4 grid fields
+    useLayoutEffect(() => {
+        if (hasBackendMesh) return;
+
+        if (
+            field &&
+            field.values &&
+            (Array.isArray(field.values) || ArrayBuffer.isView(field.values)) &&
+            field.resolution
+        ) {
+            applyThermalColors(proceduralGeometry, field);
+        } else {
+            proceduralGeometry.deleteAttribute("color");
+            proceduralGeometry.deleteAttribute("temperature");
+        }
+    }, [hasBackendMesh, proceduralGeometry, field]);
+
+    // Clean up geometries
     useEffect(() => {
+        return () => proceduralGeometry.dispose();
+    }, [proceduralGeometry]);
 
-        return () => geometry.dispose();
-
-    }, [geometry]);
+    useEffect(() => {
+        return () => {
+            if (backendGeometry) backendGeometry.dispose();
+        };
+    }, [backendGeometry]);
 
 
     return (

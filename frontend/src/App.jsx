@@ -1,115 +1,149 @@
-import { useState } from "react";
-import ThermalReview from "./components/ThermalReview";
-import TimeSeriesPlayer from "./components/TimeSeriesPlayer";
-
-import MaterialDiscovery from "./components/MaterialDiscovery";
-import HardwareMonitor from "./components/HardwareMonitor";
-
-import PerformanceAnalytics from "./components/PerformanceAnalytics";
-
+import { useState, useEffect } from "react";
 import {
   Activity,
   Box,
   Cpu,
-  Thermometer,
-  Layers3
+  LayoutDashboard,
+  PlayCircle,
+  Radio,
+  ShieldCheck,
+  Sliders,
 } from "lucide-react";
 
-import SimulationScene
-  from "./components/SimulationScene";
-
+import DigitalTwinViewer from "./components/DigitalTwinViewer";
+import HardwareMonitor from "./components/HardwareMonitor";
+import MaterialDiscovery from "./components/MaterialDiscovery";
+import PerformanceAnalytics from "./components/PerformanceAnalytics";
+import SensorMonitorPanel from "./components/SensorMonitorPanel";
+import SimulationConfigPanel from "./components/SimulationConfigPanel";
+import ThermalReview from "./components/ThermalReview";
+import TimeSeriesPlayer from "./components/TimeSeriesPlayer";
+import { api } from "./services/api";
 import "./App.css";
 
-export default function App() {
+const NAV_ITEMS = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "viewer", label: "3D Twin Viewer", icon: Box },
+  { id: "playback", label: "Time-Series", icon: PlayCircle },
+  { id: "config", label: "Simulation Config", icon: Sliders },
+  { id: "discovery", label: "Material Discovery", icon: Cpu },
+  { id: "analytics", label: "Performance", icon: Activity },
+  { id: "validation", label: "Validation & Sensors", icon: ShieldCheck },
+];
 
-  const [wireframe, setWireframe] =
-    useState(false);
+export default function App() {
+  const [activeTab, setActiveTab] = useState("overview");
+  const [apiOnline, setApiOnline] = useState(false);
+  const [activeSimId, setActiveSimId] = useState(null);
+  const [simulations, setSimulations] = useState([]);
+  const [models, setModels] = useState([]);
+  const [fieldData, setFieldData] = useState(null);
+
+  useEffect(() => {
+    api
+      .health()
+      .then(() => {
+        setApiOnline(true);
+        api.listSimulations().then((d) => setSimulations(d.simulations || [])).catch(() => {});
+        api.getModels().then((d) => setModels(d.models || [])).catch(() => {});
+      })
+      .catch(() => setApiOnline(false));
+  }, []);
+
+  function handleSimulationComplete(simId) {
+    setActiveSimId(simId);
+    api.listSimulations().then((d) => setSimulations(d.simulations || [])).catch(() => {});
+    api.getSimulationField(simId).then((f) => setFieldData(f)).catch(() => {});
+    setActiveTab("viewer");
+  }
 
   return (
     <div className="dashboard">
-
       <aside className="sidebar">
-
         <h1>AeroTwin</h1>
-
-        <p>Scientific ML Platform</p>
+        <p>Industrial Thermal Digital Twin</p>
 
         <nav>
-          <div className="nav-item active">
-            <Box size={18} />
-            Geometry Viewer
-          </div>
-
-          <div className="nav-item">
-            <Cpu size={18} />
-            PINN Engine
-          </div>
-
-          <div className="nav-item">
-            <Thermometer size={18} />
-            Thermal Analysis
-          </div>
-
-          <div className="nav-item">
-            <Activity size={18} />
-            Benchmarking
-          </div>
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`nav-item ${activeTab === item.id ? "active" : ""}`}
+                onClick={() => setActiveTab(item.id)}
+              >
+                <Icon size={18} />
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
-
       </aside>
 
       <main className="workspace">
-
         <header className="header">
-
           <div>
             <h2>Digital Twin Workspace</h2>
-            <p>Turbine Blade — Geometry Preview</p>
+            <p>3D Transient Heat Conduction PINN Platform</p>
           </div>
-
-          <span className="status">
-            Week 1 Prototype
+          <span className={`status ${apiOnline ? "online" : "offline"}`}>
+            <Radio size={14} />
+            {apiOnline ? "FastAPI Connected" : "Offline / Static Mode"}
           </span>
-
         </header>
-        <HardwareMonitor />
 
-        <MaterialDiscovery />
+        {activeTab === "overview" && (
+          <>
+            <section className="metrics">
+              <div className="metric">
+                <p>Simulations</p>
+                <h2>{simulations.length}</h2>
+              </div>
+              <div className="metric">
+                <p>Trained Models</p>
+                <h2>{models.length}</h2>
+              </div>
+              <div className="metric">
+                <p>Governing PDE</p>
+                <h2>3D Heat</h2>
+              </div>
+              <div className="metric">
+                <p>Compute Backend</p>
+                <h2>PyTorch CUDA</h2>
+              </div>
+            </section>
+            <HardwareMonitor />
+            <DigitalTwinViewer activeSimulationId={activeSimId} fieldData={fieldData} />
+          </>
+        )}
 
-        <TimeSeriesPlayer />
+        {activeTab === "viewer" && (
+          <DigitalTwinViewer activeSimulationId={activeSimId} fieldData={fieldData} />
+        )}
 
-        <PerformanceAnalytics />
+        {activeTab === "playback" && <TimeSeriesPlayer />}
 
-        <section className="metrics">
+        {activeTab === "config" && (
+          <SimulationConfigPanel onSimulationComplete={handleSimulationComplete} />
+        )}
 
-          <div className="metric">
-            <p>Spatial Dimensions</p>
-            <h2>3D</h2>
-          </div>
+        {activeTab === "discovery" && <MaterialDiscovery />}
 
-          <div className="metric">
-            <p>Physics Model</p>
-            <h2>Heat PDE</h2>
-          </div>
+        {activeTab === "analytics" && (
+          <>
+            <HardwareMonitor />
+            <PerformanceAnalytics />
+          </>
+        )}
 
-          <div className="metric">
-            <p>ML Framework</p>
-            <h2>PyTorch</h2>
-          </div>
-
-          <div className="metric">
-            <p>Model Connection</p>
-            <h2>Offline</h2>
-          </div>
-
-        </section>
-
-        {/* <MaterialDiscovery />
-
-        <TimeSeriesPlayer /> */}
-
+        {activeTab === "validation" && (
+          <>
+            <SensorMonitorPanel activeSimulationId={activeSimId} />
+            <ThermalReview />
+          </>
+        )}
       </main>
-
     </div>
   );
 }
