@@ -1266,3 +1266,271 @@ body {
     flex-direction: column;
   }
 }
+
+
+/* =================================
+   ADVANCED DIGITAL TWIN VIEWER
+   ================================= */
+
+.aero-digital-twin {
+  overflow: hidden;
+  border: 1px solid #293b55;
+  border-radius: 12px;
+  background: #101a2b;
+}
+
+.aero-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 19px 20px;
+}
+
+.aero-viewer-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.aero-viewer-title-row h3 {
+  margin: 0;
+  color: #eaf3ff;
+  font-size: 16px;
+}
+
+.aero-viewer-badge {
+  padding: 5px 8px;
+  border: 1px solid #285b7a;
+  border-radius: 5px;
+  background: #102c40;
+  color: #7dd3fc;
+  font-size: 9px;
+}
+
+.aero-viewer-toolbar .muted-sub {
+  display: block;
+  margin-top: 9px;
+  color: #8ca3bd;
+  font-size: 10px;
+}
+
+.aero-viewer-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aero-viewer-controls .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #30445f;
+  border-radius: 7px;
+  background: #17263a;
+  color: #c6d8eb;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.aero-viewer-controls .btn-secondary:hover {
+  border-color: #4595c8;
+  background: #203954;
+}
+
+.aero-clip-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a7bdd4;
+  font-size: 10px;
+}
+
+.aero-clip-control input {
+  width: 95px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.aero-thermal-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 20px 16px;
+}
+
+.aero-thermal-stat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #293d57;
+  border-radius: 8px;
+  background: #15243a;
+  color: #5fc6f5;
+}
+
+.aero-thermal-stat div {
+  min-width: 0;
+}
+
+.aero-thermal-stat span {
+  display: block;
+  margin-bottom: 5px;
+  color: #8fa7c2;
+  font-size: 10px;
+}
+
+.aero-thermal-stat strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #e4f0ff;
+  font-size: 13px;
+}
+
+.aero-canvas-wrapper {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid #263b55;
+  border-radius: 8px;
+  background: #0b1120;
+}
+
+.aero-canvas-wrapper canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  touch-action: none;
+}
+
+.aero-digital-twin:fullscreen {
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: #0b1120;
+}
+
+.aero-digital-twin:fullscreen .aero-canvas-wrapper {
+  height: calc(100vh - 260px);
+  min-height: 300px;
+}
+
+.aero-digital-twin:fullscreen .aero-canvas-wrapper canvas {
+  min-height: 300px;
+}
+
+.aero-temperature-legend {
+  padding: 18px 20px 20px;
+}
+
+.aero-legend-heading,
+.aero-legend-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aero-legend-heading {
+  margin-bottom: 11px;
+  color: #d4e3f5;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aero-legend-heading span:last-child {
+  color: #8fa6c1;
+  font-weight: 400;
+}
+
+.aero-temperature-gradient {
+  height: 13px;
+  border: 1px solid #34455b;
+  border-radius: 20px;
+  background: linear-gradient(90deg,
+      #0000ff 0%,
+      #00ffff 25%,
+      #00ff00 50%,
+      #ffff00 75%,
+      #ff0000 100%);
+}
+
+.aero-legend-values {
+  margin-top: 8px;
+  color: #9db2cb;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aero-temperature-legend p {
+  margin: 13px 0 0;
+  color: #728aa5;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.aero-scene-error {
+  padding: 25px;
+  color: #fca5a5;
+  background: #27151b;
+}
+
+.aero-scene-error p {
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .aero-viewer-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aero-thermal-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .aero-canvas-wrapper,
+  .aero-canvas-wrapper canvas {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 520px) {
+  .aero-thermal-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .aero-viewer-controls {
+    width: 100%;
+  }
+
+  .aero-clip-control {
+    flex: 1;
+  }
+
+  .aero-clip-control input {
+    flex: 1;
+    min-width: 55px;
+  }
+
+  .aero-canvas-wrapper,
+  .aero-canvas-wrapper canvas {
+    min-height: 350px;
+  }
+
+  .aero-temperature-legend {
+    padding: 15px;
+  }
+}
