@@ -111,13 +111,13 @@ export default function TimeSeriesPlayer() {
 
 
     // Stop when simulation finishes
-    useEffect(() => {
+    // useEffect(() => {
 
-        if (series && time >= series.duration) {
-            setPlaying(false);
-        }
+    //     if (series && time >= series.duration) {
+    //         setPlaying(false);
+    //     }
 
-    }, [time, series]);
+    // }, [time, series]);
 
 
     // Interpolate between adjacent simulation frames

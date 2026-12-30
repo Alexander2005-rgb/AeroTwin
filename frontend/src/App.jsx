@@ -25,6 +25,7 @@ import ThermalReview from "./components/ThermalReview";
 import TimeSeriesPlayer from "./components/TimeSeriesPlayer";
 import { api } from "./services/api";
 import "./App.css";
+import PINNEngine from "./components/PINNEngine";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
   { id: "discovery", label: "Material Discovery", icon: Cpu },
   { id: "analytics", label: "Performance", icon: Activity },
   { id: "validation", label: "Validation & Sensors", icon: ShieldCheck },
+  { id: "engine", label: "PINN Engine", icon: Cpu },
 ];
 
 const PAGE_INFO = {
@@ -64,6 +66,10 @@ const PAGE_INFO = {
   validation: {
     title: "Validation & Sensors",
     description: "Inspect sensor readings and physics validation",
+  },
+  engine: {
+    title: "PINN Engine",
+    description: "Neural network architecture, model registry and training workflow",
   },
 };
 
@@ -235,6 +241,9 @@ export default function App() {
         </header>
 
         <div className="aero-page-content">
+          {activeTab === "engine" && (
+            <PINNEngine models={models} simulations={simulations} />
+          )}
           {activeTab === "overview" && (
             <>
               <section className="aero-welcome">
