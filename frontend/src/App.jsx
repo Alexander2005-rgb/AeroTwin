@@ -26,6 +26,7 @@ import TimeSeriesPlayer from "./components/TimeSeriesPlayer";
 import { api } from "./services/api";
 import "./App.css";
 import PINNEngine from "./components/PINNEngine";
+import ThermalAnalytics from "./components/ThermalAnalytics";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -36,6 +37,7 @@ const NAV_ITEMS = [
   { id: "analytics", label: "Performance", icon: Activity },
   { id: "validation", label: "Validation & Sensors", icon: ShieldCheck },
   { id: "engine", label: "PINN Engine", icon: Cpu },
+  { id: "thermal", label: "Thermal Analytics", icon: Activity },
 ];
 
 const PAGE_INFO = {
@@ -71,6 +73,11 @@ const PAGE_INFO = {
     title: "PINN Engine",
     description: "Neural network architecture, model registry and training workflow",
   },
+  thermal: {
+    title: "Thermal Analytics",
+    description: "Transient temperature distribution and hotspot analysis",
+  },
+
 };
 
 function MetricCard({ icon: Icon, label, value, detail }) {
@@ -243,6 +250,9 @@ export default function App() {
         <div className="aero-page-content">
           {activeTab === "engine" && (
             <PINNEngine models={models} simulations={simulations} />
+          )}
+          {activeTab === "thermal" && (
+            <ThermalAnalytics />
           )}
           {activeTab === "overview" && (
             <>

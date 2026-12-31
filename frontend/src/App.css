@@ -2537,3 +2537,309 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================================
+   STEP 4.4 — ADVANCED THERMAL ANALYTICS
+===================================================== */
+
+.thermal-analytics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #e2e8f0;
+}
+
+.thermal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.thermal-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 9px;
+}
+
+.thermal-header h2 {
+  font-size: 26px;
+  color: #f8fafc;
+  margin: 0 0 7px;
+}
+
+.thermal-header p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.thermal-dataset-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #10251f;
+  color: #4ade80;
+  border: 1px solid #1c4937;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.thermal-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.thermal-metric-card,
+.thermal-panel {
+  background: #111d2d;
+  border: 1px solid #26364b;
+  border-radius: 12px;
+}
+
+.thermal-metric-card {
+  padding: 16px;
+  min-width: 0;
+}
+
+.thermal-metric-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.thermal-metric-heading svg {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.thermal-metric-value {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 750;
+  color: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.thermal-metric-value small {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.thermal-metric-card p {
+  color: #8191a6;
+  font-size: 10px;
+  margin: 10px 0 0;
+}
+
+.thermal-panel {
+  padding: 18px;
+  min-width: 0;
+}
+
+.thermal-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.thermal-panel-heading h3 {
+  color: #f1f5f9;
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.thermal-panel-heading p {
+  color: #94a3b8;
+  font-size: 11px;
+  margin: 0;
+}
+
+.thermal-panel-heading>strong {
+  color: #38bdf8;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.thermal-unit-tag {
+  background: #102f45;
+  color: #7dd3fc;
+  border: 1px solid #075985;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.thermal-range {
+  display: block;
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.thermal-timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8494a9;
+  font-size: 10px;
+  margin-top: 11px;
+}
+
+.thermal-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.thermal-chart {
+  height: 270px;
+  width: 100%;
+  min-width: 0;
+}
+
+.thermal-threshold-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.thermal-threshold-control strong {
+  color: #fb923c;
+  font-size: 17px;
+}
+
+.thermal-hotspot-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.thermal-hotspot-results div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #172438;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.thermal-hotspot-results span,
+.thermal-metadata-grid span {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.thermal-hotspot-results strong {
+  color: #f8fafc;
+  font-size: 19px;
+}
+
+.thermal-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.thermal-metadata-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #172438;
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.thermal-metadata-grid strong {
+  color: #e2e8f0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.thermal-scientific-note {
+  background: #172b40;
+  border-left: 3px solid #38bdf8;
+  padding: 12px;
+  color: #a8bdd2;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+  border-radius: 4px;
+}
+
+.thermal-state {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.thermal-error {
+  color: #fca5a5;
+}
+
+@media (max-width: 1050px) {
+  .thermal-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thermal-metadata-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .thermal-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thermal-hotspot-results {
+    grid-template-columns: 1fr;
+  }
+
+  .thermal-panel {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 430px) {
+  .thermal-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .thermal-metadata-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thermal-timeline-labels {
+    font-size: 9px;
+  }
+}
