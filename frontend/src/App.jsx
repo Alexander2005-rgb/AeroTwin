@@ -27,6 +27,7 @@ import { api } from "./services/api";
 import "./App.css";
 import PINNEngine from "./components/PINNEngine";
 import ThermalAnalytics from "./components/ThermalAnalytics";
+import UnifiedDigitalTwin from "./components/UnifiedDigitalTwin";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -38,6 +39,7 @@ const NAV_ITEMS = [
   { id: "validation", label: "Validation & Sensors", icon: ShieldCheck },
   { id: "engine", label: "PINN Engine", icon: Cpu },
   { id: "thermal", label: "Thermal Analytics", icon: Activity },
+  { id: "unified", label: "Unified Digital Twin", icon: Layers3 },
 ];
 
 const PAGE_INFO = {
@@ -76,6 +78,10 @@ const PAGE_INFO = {
   thermal: {
     title: "Thermal Analytics",
     description: "Transient temperature distribution and hotspot analysis",
+  },
+  unified: {
+    title: "Unified Digital Twin",
+    description: "Integrated 3D thermal simulation and analytics workspace",
   },
 
 };
@@ -248,6 +254,12 @@ export default function App() {
         </header>
 
         <div className="aero-page-content">
+          {activeTab === "unified" && (
+            <UnifiedDigitalTwin
+              activeSimulationId={activeSimId}
+              fieldData={fieldData}
+            />
+          )}
           {activeTab === "engine" && (
             <PINNEngine models={models} simulations={simulations} />
           )}
